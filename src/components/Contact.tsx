@@ -22,7 +22,7 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
 
   const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
     // Validation based on selected contact method
     if (!contactForm.fullName || !contactForm.message || contactForm.inquiryType === 'Inquiry Type') {
       setContactError('Please complete all required fields and select an inquiry type.');
@@ -49,7 +49,7 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
     // Open connection client directly
     if (contactMethod === 'whatsapp') {
       const text = `Hello Krrish Real Estate, my name is ${contactForm.fullName}.\n\nInquiry Type: ${contactForm.inquiryType}\n\nMessage: ${contactForm.message}`;
-      const whatsappUrl = `https://wa.me/971545692402?text=${encodeURIComponent(text)}`;
+      const whatsappUrl = `https://wa.me/971567819656?text=${encodeURIComponent(text)}`;
       window.open(whatsappUrl, '_blank');
     } else {
       const subject = `Krrish Estate Inquiry: ${contactForm.inquiryType}`;
@@ -83,7 +83,7 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
                   Your details have been saved locally. We are opening your chosen communication client ({contactMethod.toUpperCase()}) to connect directly.
                 </p>
               </div>
-              <button 
+              <button
                 onClick={() => setContactSubmitted(false)}
                 className="text-xs font-mono uppercase bg-white/10 hover:bg-white/20 px-4 py-2 border border-white/20 rounded cursor-pointer"
               >
@@ -100,11 +100,10 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
                     setContactMethod('email');
                     setContactError('');
                   }}
-                  className={`flex-1 py-4 rounded border transition-all text-xs font-mono uppercase tracking-wider cursor-pointer ${
-                    contactMethod === 'email'
+                  className={`flex-1 py-4 rounded border transition-all text-xs font-mono uppercase tracking-wider cursor-pointer ${contactMethod === 'email'
                       ? 'bg-white text-primary border-white font-bold'
                       : 'bg-transparent text-white/75 border-white/20 hover:border-white/50'
-                  }`}
+                    }`}
                 >
                   Connect via Email
                 </button>
@@ -114,11 +113,10 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
                     setContactMethod('whatsapp');
                     setContactError('');
                   }}
-                  className={`flex-1 py-4 rounded border transition-all text-xs font-mono uppercase tracking-wider cursor-pointer ${
-                    contactMethod === 'whatsapp'
+                  className={`flex-1 py-4 rounded border transition-all text-xs font-mono uppercase tracking-wider cursor-pointer ${contactMethod === 'whatsapp'
                       ? 'bg-emerald-600 text-white border-emerald-600 font-bold shadow-md'
                       : 'bg-transparent text-white/75 border-white/20 hover:border-white/50'
-                  }`}
+                    }`}
                 >
                   Connect via WhatsApp
                 </button>
@@ -132,8 +130,8 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
                 )}
 
                 <div>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     placeholder="Full Name"
                     value={contactForm.fullName}
                     onChange={(e) => setContactForm({ ...contactForm, fullName: e.target.value })}
@@ -143,8 +141,8 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
 
                 {contactMethod === 'email' && (
                   <div>
-                    <input 
-                      type="email" 
+                    <input
+                      type="email"
                       placeholder="Your Email Address"
                       value={contactForm.email}
                       onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
@@ -154,7 +152,7 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
                 )}
 
                 <div>
-                  <select 
+                  <select
                     value={contactForm.inquiryType}
                     onChange={(e) => setContactForm({ ...contactForm, inquiryType: e.target.value })}
                     className="w-full bg-transparent border-0 border-b border-white/30 py-4 focus:ring-0 focus:border-white transition-colors text-sm text-white focus:text-white cursor-pointer block"
@@ -166,9 +164,9 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
                     <option className="bg-primary text-white" value="VIP Inspection">Private Tour Scheduling</option>
                   </select>
                 </div>
-                
+
                 <div>
-                  <textarea 
+                  <textarea
                     placeholder="Your Message"
                     rows={4}
                     value={contactForm.message}
@@ -176,9 +174,9 @@ export default function Contact({ inquiries, onDeleteInquiry, handleCreateInquir
                     className="w-full bg-transparent border-0 border-b border-white/30 py-4 focus:ring-0 focus:border-white transition-colors text-sm text-white placeholder:text-white/50 resize-none block"
                   />
                 </div>
-                
+
                 <div className="text-center">
-                  <button 
+                  <button
                     type="submit"
                     className="bg-white text-primary hover:bg-premium-gold hover:text-white px-12 py-4 font-mono text-xs uppercase tracking-widest font-bold rounded transition-all w-full md:w-auto mt-6 shadow-md cursor-pointer"
                   >
