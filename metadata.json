@@ -1,0 +1,6 @@
+{
+  "name": "Krrish Estate",
+  "description": "Exclusive architectural masterpieces curated for the world's most discerning investors in the Middle Eastern market.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
